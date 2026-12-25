@@ -18,7 +18,8 @@ lightdm-gtk-greeter
 network-manager
 network-manager-gnome
 dbus-x11
-policykit-1
+polkitd
+pkexec
 lxpolkit
 sudo
 curl
