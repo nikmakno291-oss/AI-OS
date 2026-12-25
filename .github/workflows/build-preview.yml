@@ -25,6 +25,28 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y live-build debootstrap xorriso squashfs-tools
 
+      - name: Patch live-build Contents index path
+        run: |
+          sudo python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          script = Path("/usr/lib/live/build/lb_chroot_linux-image")
+          if not script.is_file():
+              raise SystemExit(f"live-build script not found: {script}")
+
+          source = script.read_text()
+          fixed, count = re.subn(
+              r'(dists/\$\{LB_(?:PARENT_)?DISTRIBUTION\}/)(Contents-\$\{LB_ARCHITECTURES\}\.gz)',
+              r'\1main/\2',
+              source,
+          )
+          if count == 0:
+              raise SystemExit("Could not find the known broken Contents index URL in lb_chroot_linux-image")
+          script.write_text(fixed)
+          print(f"Patched {count} Contents index URL(s) in {script}")
+          PY
+
       - name: Configure and build ISO
         working-directory: live-build
         run: |
