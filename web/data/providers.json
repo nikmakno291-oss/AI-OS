@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-25",
+  "note_ru": "Информация о бесплатных тарифах меняется. Провайдеры требуют собственную авторизацию/ключ. AI-OS не должна включать платный маршрут и не должна хранить ключи в репозитории.",
+  "providers": [
+    {
+      "id": "openrouter-free",
+      "name": "OpenRouter — Free models",
+      "free_option": true,
+      "api_key_required": true,
+      "account_required": true,
+      "limits": "Для моделей с :free — 20 запросов/мин и 50 запросов/сутки без покупки кредитов; возможны лимиты конкретного провайдера.",
+      "paid_fallback_allowed": false,
+      "docs": "https://openrouter.ai/docs/api_reference/limits",
+      "catalog": "https://openrouter.ai/collections/free-models",
+      "enabled_by_default": false
+    },
+    {
+      "id": "google-gemini",
+      "name": "Google AI Studio / Gemini API",
+      "free_option": true,
+      "api_key_required": true,
+      "account_required": true,
+      "limits": "Квоты зависят от модели и проекта; текущие значения показываются в AI Studio и могут меняться.",
+      "paid_fallback_allowed": false,
+      "docs": "https://aistudio.google.com/docs/get-started",
+      "pricing": "https://ai.google.dev/gemini-api/docs/pricing",
+      "enabled_by_default": false
+    },
+    {
+      "id": "groq-cloud",
+      "name": "GroqCloud",
+      "free_option": true,
+      "api_key_required": true,
+      "account_required": true,
+      "limits": "Лимиты RPM/RPD/TPM и другие зависят от модели и организации; точные значения отображаются в панели аккаунта.",
+      "paid_fallback_allowed": false,
+      "docs": "https://console.groq.com/docs/rate-limits",
+      "enabled_by_default": false
+    },
+    {
+      "id": "sambanova-cloud",
+      "name": "SambaNova Cloud",
+      "free_option": true,
+      "api_key_required": true,
+      "account_required": true,
+      "limits": "Есть Free Tier с ограничениями RPM/RPD/TPD; модели могут быть preview и доступность может меняться.",
+      "paid_fallback_allowed": false,
+      "docs": "https://docs.sambanova.ai/docs/en/models/rate-limits",
+      "enabled_by_default": false
+    }
+  ]
+}
