@@ -1,4 +1,4 @@
-name: Build AI-OS Preview and Live ISO
+name: Build self-contained AI-OS Preview
 
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-live-iso:
-    name: Build Debian-based AI-OS Live ISO
+    name: Build AI-OS Live ISO
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -25,7 +25,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y live-build debootstrap xorriso squashfs-tools
 
-      - name: Build ISO
+      - name: Configure and build ISO
         working-directory: live-build
         run: |
           sudo lb config \
@@ -37,31 +37,39 @@ jobs:
             --debian-installer false \
             --apt-recommends false \
             --bootappend-live "boot=live components username=aios hostname=ai-os locales=ru_RU.UTF-8 keyboard-layouts=ru,us timezone=Europe/Moscow" \
+            --security false \
             --firmware-chroot true \
             --firmware-binary true
           sudo lb build
 
-      - name: Collect ISO
+      - name: Collect and checksum ISO
         run: |
           mkdir -p dist
           find live-build -maxdepth 1 -type f -name "*.iso" -exec cp {} dist/AI-OS-Live-amd64.iso \;
           test -s dist/AI-OS-Live-amd64.iso
           sha256sum dist/AI-OS-Live-amd64.iso > dist/SHA256SUMS.txt
 
-      - name: Upload Live ISO
+      - name: Upload Live ISO for packaging
         uses: actions/upload-artifact@v4
         with:
           name: AI-OS-Live-amd64
           path: dist/*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3
 
-  build-windows-exe:
-    name: Build Windows Preview EXE
+  build-windows-full-installer:
+    name: Package EXE + ISO + portable QEMU
+    needs: build-live-iso
     runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Download built AI-OS ISO
+        uses: actions/download-artifact@v4
+        with:
+          name: AI-OS-Live-amd64
+          path: runtime
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -71,13 +79,50 @@ jobs:
       - name: Install PyInstaller
         run: python -m pip install --upgrade pyinstaller
 
-      - name: Build EXE
+      - name: Set up portable QEMU build environment
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86_64-qemu
+
+      - name: Bundle QEMU and its runtime DLLs
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/runtime/qemu/bin"
+          mkdir -p "$GITHUB_WORKSPACE/runtime/qemu/share/qemu"
+          cp /mingw64/bin/qemu-system-x86_64.exe "$GITHUB_WORKSPACE/runtime/qemu/bin/"
+          ldd /mingw64/bin/qemu-system-x86_64.exe > "$GITHUB_WORKSPACE/runtime/qemu/DEPENDENCIES.txt"
+          if grep -q "not found" "$GITHUB_WORKSPACE/runtime/qemu/DEPENDENCIES.txt"; then
+            cat "$GITHUB_WORKSPACE/runtime/qemu/DEPENDENCIES.txt"
+            exit 1
+          fi
+          awk '/=> \/mingw64\/bin\// {print $3} /^\/mingw64\/bin\// {print $1}' "$GITHUB_WORKSPACE/runtime/qemu/DEPENDENCIES.txt" | sort -u | while read -r dll; do
+            test -f "$dll" && cp -n "$dll" "$GITHUB_WORKSPACE/runtime/qemu/bin/"
+          done
+          cp -a /mingw64/share/qemu/. "$GITHUB_WORKSPACE/runtime/qemu/share/qemu/"
+          printf '%s\n' "QEMU is distributed under open-source licenses. See https://www.qemu.org/docs/master/about/license.html and the QEMU source at https://gitlab.com/qemu-project/qemu ." > "$GITHUB_WORKSPACE/runtime/qemu/NOTICE.txt"
+
+      - name: Build Windows launcher
         run: pyinstaller --noconfirm --clean --onefile --windowed --name AI-OS-Preview preview/launcher.py
 
-      - name: Upload Preview EXE
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Create one-file full installer
+        shell: pwsh
+        run: |
+          $iscc = Join-Path "${env:ProgramFiles(x86)}" "Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
+          & $iscc "preview\AI-OS-Preview.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE" }
+          if (!(Test-Path "installer-output\AI-OS-Preview-Full-Setup.exe")) { throw "Full installer was not created" }
+
+      - name: Upload complete Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: AI-OS-Preview-Windows
-          path: dist/AI-OS-Preview.exe
+          name: AI-OS-Preview-Full-Windows
+          path: installer-output/AI-OS-Preview-Full-Setup.exe
           if-no-files-found: error
           retention-days: 14
