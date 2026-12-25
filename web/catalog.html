@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-OS — Каталог ИИ</title>
+<link rel="stylesheet" href="assets/catalog.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../">AI-OS</a><nav><a href="#local">Локальные модели</a><a href="#cloud">Бесплатные облачные</a><a href="#rules">Правила</a></nav><span class="private-tag">Личный каталог</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">AI-OS / МАГАЗИН МОДЕЛЕЙ</p><h1>Найди ИИ<br>для своей задачи</h1><p class="hero-copy">Текст, код, изображения, видео, аудио и поиск по документам. Модели показаны с лицензиями и условиями бесплатного доступа.</p></div><div class="hero-graphic" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb-core">AI</div></div></section>
+<section class="toolbar"><input id="search" type="search" placeholder="Поиск по названию или задаче" aria-label="Поиск моделей"><div class="filters" id="filters"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="text">Текст</button><button class="filter" data-filter="code">Код</button><button class="filter" data-filter="vision">Зрение</button><button class="filter" data-filter="image">Изображения</button><button class="filter" data-filter="video">Видео</button><button class="filter" data-filter="audio">Аудио</button><button class="filter" data-filter="search">Поиск</button><button class="filter" data-filter="cloud">Облачные</button></div></section>
+<section id="local"><div class="section-title"><div><p class="eyebrow">СОБСТВЕННЫЕ ВЫЧИСЛЕНИЯ</p><h2>Локальные модели</h2><p>Скачиваются и запускаются на твоих подключённых компьютерах. За каждый запрос провайдеру платить не нужно.</p></div><span class="count" id="localCount">—</span></div><div class="cards" id="localCards"><p class="loading">Загрузка каталога…</p></div></section>
+<section id="cloud"><div class="section-title"><div><p class="eyebrow">ИНТЕРНЕТ</p><h2>Бесплатные облачные модели</h2><p>Нулевой тариф модели на дату проверки. Нужен ключ провайдера; квоты и доступность ограничены и меняются.</p></div><span class="count" id="cloudCount">—</span></div><div class="notice">Платные маршруты отключены. AI-OS не должна автоматически переключаться на платную модель. Если бесплатная квота закончилась, запрос останавливается или предлагается другая бесплатная модель.</div><div class="cards" id="cloudCards"><p class="loading">Загрузка каталога…</p></div><p class="source-note" id="cloudUpdated"></p></section>
+<section id="rules"><div class="section-title"><div><p class="eyebrow">ВАЖНО</p><h2>Условия каталога</h2></div></div><div class="rules"><article><h3>Локальные модели</h3><p>Открытые веса не означают, что все модели одинаково свободны. Для каждой версии показывается её лицензия. Модели с особыми условиями требуют ручной проверки.</p></article><article><h3>Облачные модели</h3><p>Бесплатные API могут требовать аккаунт и ключ, ограничивать запросы или менять доступность. Не размещай ключи в браузере или GitHub.</p></article><article><h3>Твой ASUS</h3><p>ASUS K50IN с 2 ГБ ОЗУ — управляющий узел и веб-сервер. Большие модели запускаются на дополнительных компьютерах. Каталог не означает, что модель подходит для ноутбука.</p></article></div></section>
+</main><footer><span>AI-OS · личный каталог моделей</span><span>Без рекламы, подписок и платных маршрутов</span></footer>
+<script src="assets/catalog.js" defer></script>
+</body></html>
