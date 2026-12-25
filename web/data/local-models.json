@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-25",
+  "note_ru": "Каталог открытых весов. Это не означает, что модели уже скачаны или запущены. Перед загрузкой проверь точную версию, лицензию и требования к памяти. ASUS K50IN с 2 ГБ ОЗУ используется как управляющий узел, а не как машина для тяжёлых моделей.",
+  "models": [
+    {
+      "id": "qwen3.5-0.8b",
+      "name": "Qwen3.5 0.8B",
+      "publisher": "Alibaba / Qwen",
+      "hf_id": "Qwen/Qwen3.5-0.8B",
+      "category": [
+        "text",
+        "vision"
+      ],
+      "tasks": [
+        "Чат",
+        "Анализ изображений",
+        "Краткие ответы"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "weight_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+      "description": "Компактная мультимодальная модель для текста и изображений. Самая маленькая из этого списка, но всё равно требует отдельного теста на вычислительном ПК.",
+      "hardware": "Нужен отдельный вычислительный ПК; не считать подходящей для ASUS K50IN 2 ГБ.",
+      "downloadable": true
+    },
+    {
+      "id": "smollm3-3b",
+      "name": "SmolLM3 3B",
+      "publisher": "Hugging Face",
+      "hf_id": "HuggingFaceTB/SmolLM3-3B",
+      "category": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "Чат",
+        "Объяснения",
+        "Математика",
+        "Код"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+      "weight_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+      "description": "Небольшая открытая языковая модель общего назначения. Подходит для экспериментов на отдельном ПК.",
+      "hardware": "Нужен ПК с запасом ОЗУ; на ASUS K50IN не запускать.",
+      "downloadable": true
+    },
+    {
+      "id": "granite-4.1-3b",
+      "name": "Granite 4.1 3B",
+      "publisher": "IBM",
+      "hf_id": "ibm-granite/granite-4.1-3b",
+      "category": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "Чат",
+        "Инструменты",
+        "Следование инструкциям"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/ibm-granite/granite-4.1-3b",
+      "weight_url": "https://huggingface.co/ibm-granite/granite-4.1-3b",
+      "description": "Компактная instruct-модель с поддержкой вызова инструментов. В карточке разработчика перечислены английский и ряд других языков; качество русского нужно проверять отдельно.",
+      "hardware": "Нужен отдельный вычислительный ПК.",
+      "downloadable": true
+    },
+    {
+      "id": "ministral-3-3b",
+      "name": "Ministral 3 3B Instruct",
+      "publisher": "Mistral AI",
+      "hf_id": "mistralai/Ministral-3-3B-Instruct-2512",
+      "category": [
+        "text",
+        "vision",
+        "code"
+      ],
+      "tasks": [
+        "Чат",
+        "Анализ изображений",
+        "Код"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+      "weight_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512",
+      "description": "Небольшая мультимодальная instruct-модель с обработкой изображений.",
+      "hardware": "Нужен отдельный ПК с подходящей памятью; не для ASUS K50IN.",
+      "downloadable": true
+    },
+    {
+      "id": "gemma-4-e2b",
+      "name": "Gemma 4 E2B IT",
+      "publisher": "Google DeepMind",
+      "hf_id": "google/gemma-4-E2B-it",
+      "category": [
+        "text",
+        "vision",
+        "audio"
+      ],
+      "tasks": [
+        "Чат",
+        "Изображения",
+        "Аудиоввод"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/google/gemma-4-E2B-it",
+      "weight_url": "https://huggingface.co/google/gemma-4-E2B-it",
+      "description": "Мультимодальная модель: текст и изображения; для отдельных вариантов семейства поддерживается аудио. Сверяй точную карточку конкретной версии.",
+      "hardware": "Нужен отдельный вычислительный ПК.",
+      "downloadable": true
+    },
+    {
+      "id": "phi-4-mini-instruct",
+      "name": "Phi-4-mini-instruct",
+      "publisher": "Microsoft",
+      "hf_id": "microsoft/Phi-4-mini-instruct",
+      "category": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "Чат",
+        "Рассуждения",
+        "Код"
+      ],
+      "license": "MIT",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "weight_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "description": "Компактная instruct-модель Microsoft с многоязычными возможностями. Результаты на русском зависят от задачи.",
+      "hardware": "Нужен отдельный вычислительный ПК.",
+      "downloadable": true
+    },
+    {
+      "id": "qwen2.5-coder-1.5b",
+      "name": "Qwen2.5-Coder 1.5B",
+      "publisher": "Alibaba / Qwen",
+      "hf_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "category": [
+        "text",
+        "code"
+      ],
+      "tasks": [
+        "Написание кода",
+        "Исправление ошибок",
+        "Объяснение программ"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "weight_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "description": "Специализированная небольшая модель для программирования.",
+      "hardware": "Нужен отдельный вычислительный ПК; квантованный вариант может снизить требования.",
+      "downloadable": true
+    },
+    {
+      "id": "flux1-schnell",
+      "name": "FLUX.1 schnell",
+      "publisher": "Black Forest Labs",
+      "hf_id": "black-forest-labs/FLUX.1-schnell",
+      "category": [
+        "image"
+      ],
+      "tasks": [
+        "Генерация изображений"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "weight_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "description": "Модель генерации изображений по тексту. Веса крупные; для обычного запуска требуется мощное графическое оборудование.",
+      "hardware": "Только отдельный мощный ПК/видеокарта; не для ASUS K50IN.",
+      "downloadable": true
+    },
+    {
+      "id": "sdxl-base-1.0",
+      "name": "Stable Diffusion XL 1.0",
+      "publisher": "Stability AI",
+      "hf_id": "stabilityai/stable-diffusion-xl-base-1.0",
+      "category": [
+        "image"
+      ],
+      "tasks": [
+        "Генерация изображений",
+        "Редактирование изображений"
+      ],
+      "license": "CreativeML Open RAIL++-M",
+      "license_status": "restricted_review",
+      "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "weight_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "description": "Популярная модель генерации изображений. Лицензия содержит условия допустимого использования; проверь полный текст до установки.",
+      "hardware": "Нужен отдельный ПК с GPU.",
+      "downloadable": true
+    },
+    {
+      "id": "wan2.2-ti2v-5b",
+      "name": "Wan 2.2 TI2V 5B",
+      "publisher": "Wan-AI / Alibaba",
+      "hf_id": "Wan-AI/Wan2.2-TI2V-5B",
+      "category": [
+        "video"
+      ],
+      "tasks": [
+        "Генерация видео из текста",
+        "Генерация видео из изображения"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "weight_url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "description": "Открытая модель text/image-to-video. Репозиторий весит десятки гигабайт, это тяжёлая задача.",
+      "hardware": "Нужен очень мощный отдельный ПК; не для ASUS K50IN.",
+      "downloadable": true
+    },
+    {
+      "id": "hunyuanvideo",
+      "name": "HunyuanVideo",
+      "publisher": "Tencent",
+      "hf_id": "tencent/HunyuanVideo",
+      "category": [
+        "video"
+      ],
+      "tasks": [
+        "Генерация видео"
+      ],
+      "license": "Tencent Hunyuan Community License",
+      "license_status": "restricted_review",
+      "source_url": "https://huggingface.co/tencent/HunyuanVideo",
+      "weight_url": "https://huggingface.co/tencent/HunyuanVideo",
+      "description": "Открытые веса и код для генерации видео. Лицензия не Apache/MIT: проверь территориальные, коммерческие и другие условия.",
+      "hardware": "Очень мощный отдельный ПК; автоматическая установка выключена до проверки лицензии.",
+      "downloadable": true
+    },
+    {
+      "id": "whisper-large-v3",
+      "name": "Whisper large-v3",
+      "publisher": "OpenAI",
+      "hf_id": "openai/whisper-large-v3",
+      "category": [
+        "audio"
+      ],
+      "tasks": [
+        "Распознавание речи",
+        "Транскрибация аудио"
+      ],
+      "license": "Apache-2.0 (карточка HF)",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/openai/whisper-large-v3",
+      "weight_url": "https://huggingface.co/openai/whisper-large-v3",
+      "description": "Распознаёт речь и переводит аудио в текст. Есть более компактные варианты семейства Whisper; проверяй лицензию выбранного чекпойнта.",
+      "hardware": "Нужен отдельный вычислительный ПК; большие варианты требуют больше памяти.",
+      "downloadable": true
+    },
+    {
+      "id": "kokoro-82m",
+      "name": "Kokoro 82M",
+      "publisher": "Hexgrad",
+      "hf_id": "hexgrad/Kokoro-82M",
+      "category": [
+        "audio"
+      ],
+      "tasks": [
+        "Озвучивание текста",
+        "Синтез речи"
+      ],
+      "license": "Apache-2.0",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "weight_url": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "description": "Компактная модель синтеза речи. Официальная карточка указывает английский язык; для русского нужна другая голосовая модель.",
+      "hardware": "Нужен отдельный ПК или тест на узле с запасом памяти.",
+      "downloadable": true
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox",
+      "publisher": "Resemble AI",
+      "hf_id": "ResembleAI/chatterbox",
+      "category": [
+        "audio"
+      ],
+      "tasks": [
+        "Многоязычный синтез речи"
+      ],
+      "license": "MIT",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/ResembleAI/chatterbox",
+      "weight_url": "https://huggingface.co/ResembleAI/chatterbox",
+      "description": "Семейство моделей синтеза речи с заявленной поддержкой 23 языков. Поддержку конкретного языка проверь на странице модели.",
+      "hardware": "Нужен отдельный вычислительный ПК.",
+      "downloadable": true
+    },
+    {
+      "id": "bge-m3",
+      "name": "BGE-M3",
+      "publisher": "BAAI",
+      "hf_id": "BAAI/bge-m3",
+      "category": [
+        "search"
+      ],
+      "tasks": [
+        "Векторный поиск",
+        "Поиск по документам",
+        "Многоязычные эмбеддинги"
+      ],
+      "license": "MIT",
+      "license_status": "permissive",
+      "source_url": "https://huggingface.co/BAAI/bge-m3",
+      "weight_url": "https://huggingface.co/BAAI/bge-m3",
+      "description": "Многоязычная модель эмбеддингов для поиска по собственной базе знаний. Это не чат-бот.",
+      "hardware": "Нужен отдельный вычислительный ПК; можно запускать как вспомогательную службу.",
+      "downloadable": true
+    },
+    {
+      "id": "jina-embeddings-v3",
+      "name": "Jina Embeddings v3",
+      "publisher": "Jina AI",
+      "hf_id": "jinaai/jina-embeddings-v3",
+      "category": [
+        "search"
+      ],
+      "tasks": [
+        "Векторный поиск",
+        "Поиск по документам"
+      ],
+      "license": "CC BY-NC 4.0",
+      "license_status": "noncommercial",
+      "source_url": "https://huggingface.co/jinaai/jina-embeddings-v3",
+      "weight_url": "https://huggingface.co/jinaai/jina-embeddings-v3",
+      "description": "Многоязычная модель эмбеддингов. В карточке указана лицензия CC BY-NC 4.0 — не считать её универсально свободной для коммерческого применения.",
+      "hardware": "Нужен отдельный вычислительный ПК.",
+      "downloadable": true
+    }
+  ]
+}
