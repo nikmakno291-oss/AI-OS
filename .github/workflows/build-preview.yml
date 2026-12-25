@@ -1,0 +1,73 @@
+name: Build AI-OS Preview and Live ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "live-build/**"
+      - "preview/**"
+      - ".github/workflows/build-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-live-iso:
+    name: Build Debian-based AI-OS Live ISO
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install live-build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap xorriso squashfs-tools
+
+      - name: Build ISO
+        working-directory: live-build
+        run: |
+          sudo lb config
+          sudo lb build
+
+      - name: Collect ISO
+        run: |
+          mkdir -p dist
+          find live-build -maxdepth 1 -type f -name "*.iso" -exec cp {} dist/AI-OS-Live-amd64.iso \;
+          test -s dist/AI-OS-Live-amd64.iso
+          sha256sum dist/AI-OS-Live-amd64.iso > dist/SHA256SUMS.txt
+
+      - name: Upload Live ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-OS-Live-amd64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  build-windows-exe:
+    name: Build Windows Preview EXE
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pyinstaller
+
+      - name: Build EXE
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name AI-OS-Preview preview/launcher.py
+
+      - name: Upload Preview EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-OS-Preview-Windows
+          path: dist/AI-OS-Preview.exe
+          if-no-files-found: error
+          retention-days: 14
