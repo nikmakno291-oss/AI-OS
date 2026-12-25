@@ -28,7 +28,18 @@ jobs:
       - name: Build ISO
         working-directory: live-build
         run: |
-          sudo lb config
+          sudo lb config \
+            --mode debian \
+            --distribution trixie \
+            --architectures amd64 \
+            --binary-images iso-hybrid \
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --debian-installer false \
+            --apt-recommends false \
+            --bootappend-live "boot=live components username=aios hostname=ai-os locales=ru_RU.UTF-8 keyboard-layouts=ru,us timezone=Europe/Moscow" \
+            --debootstrap-options "--variant=minbase" \
+            --firmware-chroot true \
+            --firmware-binary true
           sudo lb build
 
       - name: Collect ISO
