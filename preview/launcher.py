@@ -1,54 +1,54 @@
 import os
 import shutil
 import subprocess
+import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
-import webbrowser
 
 APP_TITLE = "AI-OS Preview"
-QEMU_DOWNLOAD = "https://www.qemu.org/download/"
 
-def find_qemu():
-    found = shutil.which("qemu-system-x86_64.exe") or shutil.which("qemu-system-x86_64")
-    if found:
-        return found
-    candidates = [
-        r"C:\Program Files\qemu\qemu-system-x86_64.exe",
-        r"C:\Program Files\QEMU\qemu-system-x86_64.exe",
-        r"C:\qemu\qemu-system-x86_64.exe",
-    ]
-    for candidate in candidates:
-        if os.path.isfile(candidate):
-            return candidate
-    return None
+def app_root():
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+    return os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+def bundled_paths():
+    root = app_root()
+    iso = os.path.join(root, "runtime", "AI-OS-Live-amd64.iso")
+    qemu_dir = os.path.join(root, "runtime", "qemu", "bin")
+    qemu = os.path.join(qemu_dir, "qemu-system-x86_64.exe")
+    data_dir = os.path.join(root, "runtime", "qemu", "share", "qemu")
+    return iso, qemu, qemu_dir, data_dir
 
 class PreviewApp:
     def __init__(self, root):
         self.root = root
         self.root.title(APP_TITLE)
-        self.root.geometry("620x430")
-        self.root.minsize(560, 390)
+        self.root.geometry("650x470")
+        self.root.minsize(590, 420)
         self.iso_path = tk.StringVar()
-        self.ram = tk.IntVar(value=1024)
-        self.cpus = tk.IntVar(value=2)
-        self.qemu = find_qemu()
+        self.ram = tk.IntVar(value=768)
+        self.cpus = tk.IntVar(value=1)
+        self.internet = tk.BooleanVar(value=False)
+        self.iso_default, self.qemu, self.qemu_dir, self.data_dir = bundled_paths()
+        self.iso_path.set(self.iso_default if os.path.isfile(self.iso_default) else "")
         self._build()
 
     def _build(self):
         outer = ttk.Frame(self.root, padding=18)
         outer.pack(fill="both", expand=True)
-        ttk.Label(outer, text="AI-OS Preview", font=("Segoe UI", 20, "bold")).pack(anchor="w")
+        ttk.Label(outer, text="AI-OS Preview", font=("Segoe UI", 21, "bold")).pack(anchor="w")
         ttk.Label(
             outer,
-            text="Пробный запуск AI-OS в виртуальной машине. Физические диски Windows не используются.",
-            wraplength=560
+            text="Пробная AI-OS уже входит в комплект. Отдельно искать ISO или устанавливать QEMU не требуется.",
+            wraplength=600
         ).pack(anchor="w", pady=(6, 16))
 
-        ttk.Label(outer, text="ISO-образ AI-OS").pack(anchor="w")
+        ttk.Label(outer, text="Образ системы").pack(anchor="w")
         line = ttk.Frame(outer)
         line.pack(fill="x", pady=(4, 12))
         ttk.Entry(line, textvariable=self.iso_path).pack(side="left", fill="x", expand=True)
-        ttk.Button(line, text="Выбрать…", command=self.choose_iso).pack(side="left", padx=(8, 0))
+        ttk.Button(line, text="Другой ISO…", command=self.choose_iso).pack(side="left", padx=(8, 0))
 
         settings = ttk.LabelFrame(outer, text="Ресурсы виртуальной машины", padding=12)
         settings.pack(fill="x")
@@ -56,23 +56,23 @@ class PreviewApp:
         ttk.Spinbox(settings, from_=512, to=2048, increment=256, textvariable=self.ram, width=10).grid(row=0, column=1, padx=10)
         ttk.Label(settings, text="Виртуальные CPU").grid(row=1, column=0, sticky="w", pady=(10, 0))
         ttk.Spinbox(settings, from_=1, to=4, textvariable=self.cpus, width=10).grid(row=1, column=1, padx=10, pady=(10, 0))
+        ttk.Checkbutton(
+            settings, text="Разрешить виртуальной системе доступ в интернет",
+            variable=self.internet
+        ).grid(row=2, column=0, columnspan=2, sticky="w", pady=(12, 0))
 
-        self.qemu_label = ttk.Label(
-            outer,
-            text=("QEMU найден: " + self.qemu) if self.qemu else "QEMU не найден. Для запуска потребуется отдельно установить QEMU for Windows.",
-            wraplength=560
-        )
-        self.qemu_label.pack(anchor="w", pady=12)
+        bundled_ok = os.path.isfile(self.qemu) and os.path.isdir(self.data_dir)
+        status = "Встроенный QEMU найден." if bundled_ok else "В комплекте не найден QEMU. Переустановите полный комплект AI-OS Preview."
+        ttk.Label(outer, text=status, wraplength=600).pack(anchor="w", pady=12)
 
         actions = ttk.Frame(outer)
         actions.pack(fill="x", pady=(6, 0))
         ttk.Button(actions, text="Запустить AI-OS", command=self.launch).pack(side="left")
-        ttk.Button(actions, text="Страница QEMU", command=lambda: webbrowser.open(QEMU_DOWNLOAD)).pack(side="left", padx=8)
 
         ttk.Label(
             outer,
-            text="Важно: Preview пока требует отдельный QEMU и готовый ISO. Не выделяйте виртуальной машине всю память компьютера.",
-            wraplength=560,
+            text="Безопасность: виртуальная система запускается без доступа к физическим дискам Windows. Интернет выключен, пока ты сам его не разрешишь. На слабом ПК виртуальная система может работать медленно.",
+            wraplength=600,
             foreground="#9a5b00"
         ).pack(anchor="w", side="bottom", pady=(18, 0))
 
@@ -87,14 +87,10 @@ class PreviewApp:
     def launch(self):
         iso = self.iso_path.get().strip().strip('"')
         if not iso or not os.path.isfile(iso) or not iso.lower().endswith(".iso"):
-            messagebox.showerror(APP_TITLE, "Выберите существующий ISO-файл AI-OS.")
+            messagebox.showerror(APP_TITLE, "В комплекте не найден образ AI-OS. Выберите ISO-файл.")
             return
-        qemu = find_qemu()
-        if not qemu:
-            messagebox.showwarning(
-                APP_TITLE,
-                "QEMU не установлен. Нажмите «Страница QEMU», установите QEMU for Windows и запустите Preview снова."
-            )
+        if not os.path.isfile(self.qemu):
+            messagebox.showerror(APP_TITLE, "Не найден встроенный QEMU. Установите полный комплект AI-OS Preview заново.")
             return
         try:
             ram = int(self.ram.get())
@@ -104,16 +100,18 @@ class PreviewApp:
         except (ValueError, tk.TclError):
             messagebox.showerror(APP_TITLE, "Проверьте значения RAM и CPU.")
             return
+
         command = [
-            qemu, "-m", str(ram), "-smp", str(cpus),
+            self.qemu, "-L", self.data_dir,
+            "-m", str(ram), "-smp", str(cpus),
             "-cdrom", iso, "-boot", "d",
-            "-nic", "user,model=virtio-net-pci",
-            "-display", "sdl"
+            "-display", "sdl",
+            "-nic", "user,model=virtio-net-pci" if self.internet.get() else "none"
         ]
         try:
-            subprocess.Popen(command, cwd=os.path.dirname(qemu) or None)
+            subprocess.Popen(command, cwd=self.qemu_dir)
         except OSError as exc:
-            messagebox.showerror(APP_TITLE, "Не удалось запустить QEMU:\n" + str(exc))
+            messagebox.showerror(APP_TITLE, "Не удалось запустить виртуальную AI-OS:\n" + str(exc))
 
 if __name__ == "__main__":
     root = tk.Tk()
