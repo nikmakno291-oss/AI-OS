@@ -1,0 +1,7 @@
+#!/bin/sh
+# AI-OS lightweight desktop session
+xsetroot -solid "#101827" 2>/dev/null || true
+pcmanfm --desktop --profile=AI-OS >/dev/null 2>&1 &
+tint2 >/dev/null 2>&1 &
+nm-applet >/dev/null 2>&1 &
+lxpolkit >/dev/null 2>&1 &
