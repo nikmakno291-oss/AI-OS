@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "description": "AI-OS optional development components. Statuses are planning decisions, not installed packages.",
+  "schema_version": 2,
+  "description": "User-selected AI-OS development languages, technologies and output formats. Statuses are roadmap decisions, not packages installed by default.",
   "statuses": {
     "keep": "Оставить",
     "remove": "Убрать",
@@ -8,88 +8,263 @@
   },
   "languages": [
     {
-      "id": "kotlin",
-      "name": "Kotlin",
-      "status": "keep",
-      "purpose": "Разработка Android-приложений и компонентов Android."
-    },
-    {
-      "id": "java",
-      "name": "Java",
-      "status": "keep",
-      "purpose": "Android и кроссплатформенные настольные приложения."
-    },
-    {
       "id": "python",
       "name": "Python",
+      "type": "language",
       "status": "keep",
-      "purpose": "Автоматизация, AI-инструменты, скрипты и серверная логика."
+      "purpose": "Автоматизация, AI-инструменты, серверная логика и системные скрипты."
     },
     {
-      "id": "csharp",
-      "name": "C#",
+      "id": "c",
+      "name": "C",
+      "type": "language",
       "status": "keep",
-      "purpose": "Приложения и утилиты для Windows; .NET."
+      "purpose": "Низкоуровневые системные программы, драйверы и утилиты."
     },
     {
       "id": "cpp",
       "name": "C++",
+      "type": "language",
       "status": "keep",
-      "purpose": "Быстрые системные программы и производительные модули."
+      "purpose": "Производительные приложения, системные компоненты и графические программы."
     },
     {
-      "id": "javascript",
-      "name": "JavaScript",
+      "id": "csharp",
+      "name": "C#",
+      "type": "language",
       "status": "keep",
-      "purpose": "Интерактивные сайты и веб-приложения."
+      "purpose": ".NET-приложения, утилиты и кроссплатформенные программы."
     },
     {
-      "id": "typescript",
-      "name": "TypeScript",
+      "id": "java",
+      "name": "Java",
+      "type": "language",
       "status": "keep",
-      "purpose": "Крупные веб-проекты с проверкой типов."
+      "purpose": "Кроссплатформенные приложения, серверы и инструменты."
     },
     {
-      "id": "html",
-      "name": "HTML",
+      "id": "kotlin",
+      "name": "Kotlin",
+      "type": "language",
       "status": "keep",
-      "purpose": "Структура веб-страниц и интерфейсов."
-    },
-    {
-      "id": "css",
-      "name": "CSS",
-      "status": "keep",
-      "purpose": "Оформление и адаптивная раскладка интерфейсов."
+      "purpose": "Android-приложения и серверные приложения."
     },
     {
       "id": "rust",
       "name": "Rust",
+      "type": "language",
       "status": "keep",
-      "purpose": "Безопасные и быстрые системные утилиты."
+      "purpose": "Безопасные системные программы и быстрые утилиты."
     },
     {
       "id": "go",
       "name": "Go",
+      "type": "language",
       "status": "keep",
-      "purpose": "Серверы, сетевые службы и консольные инструменты."
+      "purpose": "Сетевые службы, серверы и консольные инструменты."
     },
     {
-      "id": "sql",
-      "name": "SQL",
+      "id": "javascript",
+      "name": "JavaScript",
+      "type": "language",
       "status": "keep",
-      "purpose": "Работа с базами данных; устанавливается выбранная СУБД отдельно."
+      "purpose": "Интерактивные веб-интерфейсы и клиентская логика."
     },
     {
-      "id": "dart",
-      "name": "Dart",
-      "status": "later",
-      "purpose": "Flutter-приложения для нескольких платформ."
+      "id": "typescript",
+      "name": "TypeScript",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Крупные веб-приложения с проверкой типов."
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "type": "web_standard",
+      "status": "keep",
+      "purpose": "Структура веб-страниц и интерфейсов; это язык разметки."
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "type": "web_standard",
+      "status": "keep",
+      "purpose": "Оформление и адаптивная раскладка веб-интерфейсов."
     },
     {
       "id": "php",
       "name": "PHP",
-      "status": "later",
+      "type": "language",
+      "status": "keep",
       "purpose": "Серверная веб-разработка и сайты."
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Скрипты, автоматизация и веб-приложения. Дубликат из исходного списка объединён."
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Разработка приложений на Flutter для нескольких платформ."
+    },
+    {
+      "id": "vue",
+      "name": "Vue.js",
+      "type": "framework",
+      "status": "keep",
+      "purpose": "JavaScript-фреймворк для создания интерфейсов."
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "type": "library",
+      "status": "keep",
+      "purpose": "Библиотека JavaScript для построения пользовательских интерфейсов."
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "type": "runtime",
+      "status": "keep",
+      "purpose": "Запуск JavaScript на сервере и создание инструментов командной строки."
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "type": "language",
+      "status": "later",
+      "purpose": "Разработка приложений для платформ Apple; вернуться к поддержке позднее."
+    },
+    {
+      "id": "objective-c",
+      "name": "Objective-C",
+      "type": "language",
+      "status": "later",
+      "purpose": "Поддержка и разработка старых и системных приложений Apple; поздний этап."
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Статистика, анализ данных и визуализация."
+    },
+    {
+      "id": "julia",
+      "name": "Julia",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Численные вычисления, научные задачи и анализ данных."
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Лёгкие скрипты, расширения и встраиваемая автоматизация."
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Обработка текста, системные и административные скрипты."
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "type": "language",
+      "status": "keep",
+      "purpose": "JVM-приложения, обработка данных и распределённые системы."
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Функциональное программирование и исследовательские проекты."
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Параллельные и устойчивые сетевые приложения."
+    },
+    {
+      "id": "assembly",
+      "name": "Assembly (ASM)",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Низкоуровневое программирование и изучение архитектуры процессора."
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Системное программирование и компактные нативные приложения."
+    },
+    {
+      "id": "nim",
+      "name": "Nim",
+      "type": "language",
+      "status": "keep",
+      "purpose": "Компилируемые приложения и системные утилиты."
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "type": "shell",
+      "status": "keep",
+      "purpose": "Администрирование Windows и автоматизация задач."
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "type": "shell",
+      "status": "keep",
+      "purpose": "Командная оболочка Linux и автоматизация системных задач."
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "type": "query_language",
+      "status": "keep",
+      "purpose": "Запросы и управление реляционными базами данных."
+    },
+    {
+      "id": "plsql",
+      "name": "PL/SQL",
+      "type": "query_language",
+      "status": "keep",
+      "purpose": "Процедуры и программная логика в Oracle Database."
+    },
+    {
+      "id": "tsql",
+      "name": "T-SQL",
+      "type": "query_language",
+      "status": "keep",
+      "purpose": "Запросы и процедуры в Microsoft SQL Server."
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "type": "api_query_language",
+      "status": "keep",
+      "purpose": "Запросы к API и описание доступных данных."
+    },
+    {
+      "id": "cypher",
+      "name": "Cypher",
+      "type": "query_language",
+      "status": "keep",
+      "purpose": "Запросы к графовым базам данных, например Neo4j."
     }
   ],
   "outputs": [
@@ -97,37 +272,46 @@
       "id": "deb",
       "name": "DEB",
       "status": "keep",
-      "purpose": "Установка приложений в Debian/AI-OS."
+      "purpose": "Пакет установки и обновления программ в Debian/AI-OS."
     },
     {
       "id": "appimage",
       "name": "AppImage",
       "status": "keep",
-      "purpose": "Переносимые приложения Linux."
+      "purpose": "Переносимый формат Linux-приложений."
     },
     {
       "id": "exe",
       "name": "EXE",
       "status": "keep",
-      "purpose": "Сборка приложений для Windows; нужен соответствующий SDK/инструментарий."
+      "purpose": "Сборка и упаковка программ для Windows; требуются подходящие SDK и инструменты."
     },
     {
       "id": "apk",
       "name": "APK",
-      "status": "later",
-      "purpose": "Сборка Android-приложений; не требуется для самой AI-OS."
+      "status": "remove",
+      "purpose": "Формат установки Android-приложений; исключён из плана AI-OS по выбору пользователя."
     },
     {
       "id": "iso",
       "name": "ISO",
       "status": "keep",
-      "purpose": "Загрузочный образ AI-OS."
+      "purpose": "Загрузочный образ AI-OS для виртуальной машины и USB."
+    },
+    {
+      "id": "web",
+      "name": "Web",
+      "status": "keep",
+      "purpose": "Публикация веб-приложений и веб-интерфейсов; это целевой формат/способ развёртывания, а не пакет Linux."
     }
   ],
   "install_policy": {
-    "base_os": "Не устанавливать все компиляторы в базовую систему.",
-    "optional_components": "Языки и SDK ставятся отдельно по явному выбору пользователя; перед установкой показываются размер и зависимости.",
-    "network": "Скачивание только после подтверждения.",
-    "paid_services": "Не подключать платные сервисы автоматически."
+    "base_os": "Не устанавливать все компиляторы, SDK, фреймворки и среды в базовую систему.",
+    "optional_components": "Компоненты доступны в менеджере разработки AI-OS; пользователь сам выбирает установку каждого компонента.",
+    "selection": "Статусы отражают решение пользователя. Компоненты со статусом later не входят в текущий этап; remove исключены из плана.",
+    "network": "Скачивание только после подтверждения; до установки показывать размер, зависимости, источник и лицензию.",
+    "paid_services": "Не подключать платные сервисы автоматически.",
+    "duplicate_handling": "Повтор Ruby из пользовательского списка объединён в одну запись.",
+    "apk": "APK исключён. Не добавлять Android SDK или APK-сборку в базовый план."
   }
 }
