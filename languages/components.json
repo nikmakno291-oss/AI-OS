@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "description": "AI-OS optional development components. Statuses are planning decisions, not installed packages.",
+  "statuses": {
+    "keep": "Оставить",
+    "remove": "Убрать",
+    "later": "Потом"
+  },
+  "languages": [
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "status": "keep",
+      "purpose": "Разработка Android-приложений и компонентов Android."
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "status": "keep",
+      "purpose": "Android и кроссплатформенные настольные приложения."
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "status": "keep",
+      "purpose": "Автоматизация, AI-инструменты, скрипты и серверная логика."
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "status": "keep",
+      "purpose": "Приложения и утилиты для Windows; .NET."
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "status": "keep",
+      "purpose": "Быстрые системные программы и производительные модули."
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "status": "keep",
+      "purpose": "Интерактивные сайты и веб-приложения."
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "status": "keep",
+      "purpose": "Крупные веб-проекты с проверкой типов."
+    },
+    {
+      "id": "html",
+      "name": "HTML",
+      "status": "keep",
+      "purpose": "Структура веб-страниц и интерфейсов."
+    },
+    {
+      "id": "css",
+      "name": "CSS",
+      "status": "keep",
+      "purpose": "Оформление и адаптивная раскладка интерфейсов."
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "status": "keep",
+      "purpose": "Безопасные и быстрые системные утилиты."
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "status": "keep",
+      "purpose": "Серверы, сетевые службы и консольные инструменты."
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "status": "keep",
+      "purpose": "Работа с базами данных; устанавливается выбранная СУБД отдельно."
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "status": "later",
+      "purpose": "Flutter-приложения для нескольких платформ."
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "status": "later",
+      "purpose": "Серверная веб-разработка и сайты."
+    }
+  ],
+  "outputs": [
+    {
+      "id": "deb",
+      "name": "DEB",
+      "status": "keep",
+      "purpose": "Установка приложений в Debian/AI-OS."
+    },
+    {
+      "id": "appimage",
+      "name": "AppImage",
+      "status": "keep",
+      "purpose": "Переносимые приложения Linux."
+    },
+    {
+      "id": "exe",
+      "name": "EXE",
+      "status": "keep",
+      "purpose": "Сборка приложений для Windows; нужен соответствующий SDK/инструментарий."
+    },
+    {
+      "id": "apk",
+      "name": "APK",
+      "status": "later",
+      "purpose": "Сборка Android-приложений; не требуется для самой AI-OS."
+    },
+    {
+      "id": "iso",
+      "name": "ISO",
+      "status": "keep",
+      "purpose": "Загрузочный образ AI-OS."
+    }
+  ],
+  "install_policy": {
+    "base_os": "Не устанавливать все компиляторы в базовую систему.",
+    "optional_components": "Языки и SDK ставятся отдельно по явному выбору пользователя; перед установкой показываются размер и зависимости.",
+    "network": "Скачивание только после подтверждения.",
+    "paid_services": "Не подключать платные сервисы автоматически."
+  }
+}
